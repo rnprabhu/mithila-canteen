@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090909" />
+  <title>Mithila Canteen | Order at Your Table</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">M</span><span><b>MITHILA</b><small>CATERING SERVICES</small></span></a>
+    <div class="table-pill"><span class="live-dot"></span><span id="tableLabel">TABLE 01</span></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> FRESHLY PREPARED · MADE WITH CARE</div>
+        <h1>Good food.<br><em>Good mood.</em></h1>
+        <p>Welcome to Mithila Canteen. Settle in, explore our menu, and let us bring something delicious to your table.</p>
+        <a class="hero-cta" href="#menu">Explore the menu <span>↘</span></a>
+        <div class="hero-meta"><span>✦ Veg & Non-Veg</span><i></i><span>✦ Quick service</span><i></i><span>✦ Easy UPI payment</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="food-orbit orbit-a"></div><div class="food-orbit orbit-b"></div>
+        <div class="hero-stamp"><span>MADE</span><b>FRESH</b><span>FOR YOU</span></div>
+        <div class="hero-food">🍜</div>
+        <div class="floating-note note-top">A little comfort<br><b>in every bite.</b></div>
+        <div class="floating-note note-bottom"><span>✦</span> YOUR TABLE, YOUR ORDER</div>
+      </div>
+    </section>
+
+    <section class="quick-strip">
+      <div><span class="quick-icon">⌁</span><span><b>Pick your favourites</b><small>Browse our full menu</small></span></div>
+      <div><span class="quick-icon">＋</span><span><b>Build your order</b><small>Add items to your tray</small></span></div>
+      <div><span class="quick-icon">₹</span><span><b>Pay with PhonePe</b><small>Scan our payment QR</small></span></div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span></span> THE CANTEEN MENU</div><h2>Find your <em>craving.</em></h2></div>
+        <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search dishes..." aria-label="Search menu"></div>
+      </div>
+      <div class="filters" role="tablist">
+        <button class="filter active" data-filter="all">All items <span id="allCount"></span></button>
+        <button class="filter" data-filter="veg"> <span class="veg-dot"></span> Veg</button>
+        <button class="filter" data-filter="nonveg"><span class="nonveg-dot"></span> Non-veg</button>
+        <button class="filter" data-filter="special">Special</button>
+      </div>
+      <div id="menuGroups"></div>
+    </section>
+
+    <section class="order-banner">
+      <div><span class="eyebrow">A CANTEEN CLASSIC</span><h3>Take a little pause.<br><em>Chai makes it better.</em></h3><p>Our special Kulhad Tea · ₹10</p></div>
+      <div class="tea-cup">☕</div><button class="tea-add" id="teaAdd">Add tea <span>＋</span></button>
+    </section>
+
+    <section class="owner-tools" id="table-qr-tools">
+      <div class="eyebrow"><span></span> FOR THE RESTAURANT OWNER</div>
+      <h2>Make a QR for <em>every table.</em></h2>
+      <p>After publishing the website, paste its public link below and generate printable table QR codes.</p>
+      <div class="qr-controls">
+        <input id="siteUrl" type="url" placeholder="https://your-canteen-website.com" aria-label="Published website URL">
+        <input id="tableCount" type="number" min="1" max="50" value="10" aria-label="Number of tables">
+        <button class="primary-btn" id="generateTables">Generate table QRs ↗</button>
+      </div>
+      <div id="tableQrGrid" class="table-qr-grid"></div>
+      <p class="tiny-note">Each code opens this menu with its own table number attached to the order.</p>
+    </section>
+  </main>
+
+  <button class="cart-fab" id="cartFab" aria-label="Open your order"><span class="cart-icon">🛍</span><span class="cart-fab-text">Your order <small id="cartFabCount">0 items</small></span><b id="cartFabTotal">₹0</b><span class="cart-arrow">→</span></button>
+
+  <div class="overlay" id="cartOverlay">
+    <aside class="drawer">
+      <div class="drawer-head"><div><div class="eyebrow"><span></span> YOUR SELECTION</div><h2>Your order</h2></div><button class="close-btn" data-close="cartOverlay">×</button></div>
+      <div id="cartItems" class="cart-items"><div class="empty-cart"><span>🥢</span><h3>Your tray is empty</h3><p>Pick something delicious from the menu.</p></div></div>
+      <div class="bill">
+        <div><span>Subtotal</span><b id="subtotal">₹0</b></div>
+        <div><span>Taxes / extra charges</span><b>₹0</b></div>
+        <div class="bill-total"><span>Total to pay</span><b id="grandTotal">₹0</b></div>
+      </div>
+      <button class="primary-btn full" id="checkoutBtn" disabled>Continue to payment <span>→</span></button>
+      <p class="tiny-note">Please review your items before continuing.</p>
+    </aside>
+  </div>
+
+  <div class="overlay" id="paymentOverlay">
+    <section class="payment-modal">
+      <button class="close-btn modal-close" data-close="paymentOverlay">×</button>
+      <div class="eyebrow"><span></span> SECURE UPI CHECKOUT</div>
+      <h2>Almost <em>yours.</em></h2>
+      <p class="payment-intro">Choose your UPI app. The amount and Mithila Canteen payment details will be pre-filled. Review them in your app before paying.</p>
+      <div class="pay-amount"><small>AMOUNT TO PAY</small><strong id="paymentAmount">₹0</strong></div>
+      <div class="upi-apps">
+        <a class="upi-pay-btn upi-any" id="payAnyUpi" href="#"><span class="upi-app-icon">UPI</span><span><b>Pay by any UPI app</b><small>Recommended · Opens available UPI apps</small></span><span class="upi-arrow">↗</span></a>
+        <a class="upi-pay-btn" id="payGooglePay" href="#"><span class="upi-app-icon gpay-icon">G</span><span><b>Google Pay</b><small>Open Google Pay</small></span><span class="upi-arrow">↗</span></a>
+        <a class="upi-pay-btn" id="payPhonePe" href="#"><span class="upi-app-icon phonepe-icon">पे</span><span><b>PhonePe</b><small>Open PhonePe</small></span><span class="upi-arrow">↗</span></a>
+        <a class="upi-pay-btn" id="payPaytm" href="#"><span class="upi-app-icon paytm-icon">Pay</span><span><b>Paytm</b><small>Open Paytm</small></span><span class="upi-arrow">↗</span></a>
+      </div>
+      <details class="qr-fallback"><summary>Prefer to scan a QR code?</summary><div class="payment-qr"><img src="assets/phonepe-payment-qr.webp" alt="Restaurant PhonePe payment QR code"><span>Scan with PhonePe / any UPI app</span></div></details>
+      <div class="payment-warning">After paying, return here and confirm. This basic link cannot verify payment automatically. The restaurant will check the payment before preparing your order.</div>
+      <label class="confirm-check"><input type="checkbox" id="paidCheck"><span>I have completed the UPI payment.</span></label>
+      <button class="primary-btn full" id="sendOrderBtn" disabled type="button">Send order on WhatsApp <span>↗</span></button>
+      <p id="whatsappStatus" class="tiny-note" role="status">Tick the payment confirmation box to enable WhatsApp ordering.</p>
+      <p class="tiny-note">Your WhatsApp order includes your table number, items and total.</p>
+    </section>
+  </div>
+
+  <footer><div class="footer-brand">MITHILA <span>✦</span> CANTEEN</div><p>Good food, warm service, happy moments.</p><small>Government Engineering College, Sheohar · Mithila Catering Services</small></footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
